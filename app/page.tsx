@@ -176,6 +176,13 @@ export default function HomePage() {
             </svg>
           </Link>
         </div>
+
+        <p className="font-body text-sm text-muted mt-5 relative z-10">
+          Want it to stick?{" "}
+          <Link href="/review" className="text-sq-red font-hand text-base hover:underline">
+            Review with spaced repetition →
+          </Link>
+        </p>
       </section>
 
       <WavyDivider />
