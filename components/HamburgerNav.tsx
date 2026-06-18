@@ -3,9 +3,11 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/lib/auth";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
+  { label: "Review", href: "/review" },
   { label: "Statistics Quiz", href: "/quiz?playlist=statistics" },
   { label: "Machine Learning Quiz", href: "/quiz?playlist=machine-learning" },
   { label: "All Topics", href: "/#topics" },
@@ -19,6 +21,7 @@ export default function HamburgerNav({ score, total, onFinish }: {
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { user, ready, signOut } = useAuth();
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -140,10 +143,35 @@ export default function HamburgerNav({ score, total, onFinish }: {
           ))}
 
           <div
-            className="absolute bottom-10 left-10 sm:left-20 font-body text-xs text-muted"
+            className="absolute bottom-10 left-10 sm:left-20 right-10 sm:right-20 flex flex-col gap-2 font-body text-xs text-muted"
             style={{ opacity: open ? 1 : 0, transition: "opacity 0.3s ease 250ms" }}
           >
-            Based on Josh Starmer&apos;s StatQuest playlists
+            {ready && (
+              <div className="flex items-center gap-3">
+                {user ? (
+                  <>
+                    <span className="font-body text-sm text-ink">
+                      Signed in as <span className="font-hand">{user}</span>
+                    </span>
+                    <button
+                      onClick={() => { signOut(); setOpen(false); }}
+                      className="font-hand text-sm text-sq-red hover:opacity-75 transition-opacity"
+                    >
+                      Sign out
+                    </button>
+                  </>
+                ) : (
+                  <Link
+                    href="/review"
+                    onClick={() => setOpen(false)}
+                    className="font-hand text-sm text-sq-red hover:opacity-75 transition-opacity"
+                  >
+                    Sign in for spaced repetition →
+                  </Link>
+                )}
+              </div>
+            )}
+            <span>Based on Josh Starmer&apos;s StatQuest playlists</span>
           </div>
         </nav>
       </div>

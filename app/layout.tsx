@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Patrick_Hand, Nunito, Courier_Prime } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next"
+import { AuthProvider } from "@/lib/auth";
 
 const patrickHand = Patrick_Hand({
   weight: ["400"],
@@ -48,7 +49,9 @@ export default function RootLayout({
         <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23FAFAF7'/><text y='72' x='5' font-size='70' font-family='cursive' font-weight='bold' fill='%23E8272A'>B!</text></svg>" />
       </head>
       <body className="bg-paper text-ink font-body antialiased">
-        {children}
+        <AuthProvider>
+          {children}
+        </AuthProvider>
         <Analytics />
       </body>
     </html>
